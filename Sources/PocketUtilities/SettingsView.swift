@@ -58,7 +58,7 @@ struct SettingsView: View {
                 }
                 Section("Mouse Jiggler") {
                     number("Idle time (seconds)", value: $settings.value.jigglerInterval, range: 10...3600)
-                    Toggle("Subtle mode (1 point; otherwise 2)", isOn: $settings.value.subtleJiggler)
+                    Toggle("Subtle mode (off for a visible swipe)", isOn: $settings.value.subtleJiggler)
                     Text("Excluded application bundle IDs (one per line)").font(.caption)
                     TextEditor(text: $settings.value.jigglerExclusions).frame(height: 65).font(.system(.caption, design: .monospaced))
                     Text("Waits for the configured idle time after any input. Skips held buttons/modifiers, full-screen-sized windows and unavailable sessions. For games, add their bundle IDs or turn Jiggler off.").font(.caption).foregroundStyle(.secondary)

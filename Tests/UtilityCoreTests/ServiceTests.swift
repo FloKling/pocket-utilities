@@ -351,6 +351,15 @@ struct StartupTests {
 }
 
 struct MouseJigglerTests {
+    @Test func swipeMovesInStepsAndStaysOnItsDisplay() {
+        let display = CGRect(x: -1440, y: 0, width: 1440, height: 900)
+        let left = MouseJigglerService.swipePositions(from: CGPoint(x: -1440, y: 50), on: display)
+        #expect(left == [-1428, -1416, -1404, -1392, -1380, -1368, -1356, -1344].map { CGPoint(x: $0, y: 50) })
+        let right = MouseJigglerService.swipePositions(from: CGPoint(x: -1, y: 50), on: display)
+        #expect(right.last == CGPoint(x: -97, y: 50))
+        #expect((left + right).allSatisfy { display.contains($0) })
+    }
+
     @Test func waitsForFullIntervalSinceLatestInput() {
         let settings = SettingsStore(defaults: nil)
         settings.value.jigglerInterval = 60
